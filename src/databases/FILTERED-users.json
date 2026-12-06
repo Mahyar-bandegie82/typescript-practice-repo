@@ -1,0 +1,16 @@
+[
+    {
+        "userName": "mason_clark",
+        "email": "mason.clark@example.com",
+        "age": 33,
+        "password": "Rb3@pLg8xH",
+        "phoneNumber": "+1-555-0111"
+    },
+    {
+        "userName": "samuel_collins",
+        "email": "samuel.collins@example.com",
+        "age": 33,
+        "password": "Wf8&nZb3tL",
+        "phoneNumber": "+1-555-0133"
+    }
+]
