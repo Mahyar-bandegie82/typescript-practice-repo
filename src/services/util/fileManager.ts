@@ -26,3 +26,4 @@ export async function generateDirectoryIfNotExists(dirPath: string, fileName: st
         console.error('Error occurred while generating directory:', error);
     }
 }
+
