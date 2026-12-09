@@ -35,3 +35,23 @@ export async function addAllUsers(users: userDB): Promise<userDB | void> {
         console.error("Error occurred while adding all users:", error);
     }
 }
+
+type filterUserByType = "userName" | "email" | "age" | "phoneNumber";
+export async function filterUserBy<userPropType extends filterUserByType>(filterby: userPropType, value: user[userPropType]): Promise<user | userDB | void> {
+    try {
+        const path = "./src/databases/FILTERED-users.json";
+        const fileExists = await checkIfFileExists(path);
+        if (!fileExists) {
+            await generateDirectoryIfNotExists("./src/databases", "FILTERED-users.json");
+        }
+        const usersData = await readFile("./src/databases/users.json", { encoding: "utf-8" });
+        const users: userDB = JSON.parse(usersData);
+        const filteredData = users.filter((user) => user[filterby] === value);
+        await writeFile(path, JSON.stringify(filteredData, null, 4), {
+            encoding: "utf-8",
+        });
+        return filteredData;
+    } catch (error) {
+        console.error("Error occurred while filtering users:", error);
+    }
+}
