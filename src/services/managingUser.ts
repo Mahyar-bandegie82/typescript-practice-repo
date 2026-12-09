@@ -55,3 +55,16 @@ export async function filterUserBy<userPropType extends filterUserByType>(filter
         console.error("Error occurred while filtering users:", error);
     }
 }
+
+export async function deleteUserBy<userPropType extends filterUserByType>(filterby: userPropType, value: user[userPropType]): Promise<void> {
+    try {
+        const usersData = await readFile("./src/databases/users.json", { encoding: "utf-8" });
+        const users: userDB = JSON.parse(usersData);
+        const updatedUsers = users.filter((user) => user[filterby] !== value);
+        await writeFile("./src/databases/users.json", JSON.stringify(updatedUsers, null, 4), {
+            encoding: "utf-8",
+        });
+    } catch (error) {
+        console.error("Error occurred while deleting user:", error);
+    }
+}
